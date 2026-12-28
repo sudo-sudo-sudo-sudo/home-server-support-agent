@@ -1,0 +1,351 @@
+# EXEMPLO FICTÍCIO — não é aconselhamento jurídico. Substitua pelas regras reais da sua loja.
+#
+# Respostas prontas da FAQ.
+#
+# Cada item tem:
+#   id:             nome curto e único, sem espaços (ex.: frete)
+#   perguntas:      formas diferentes em que o cliente pode perguntar o mesmo assunto
+#   resposta:       texto enviado ao cliente, exatamente como escrito aqui
+#   respostas:      (no lugar de resposta) lista de textos; o sistema sorteia um a cada vez
+#   palavras_chave: termos de apoio para revisão (não entram na comparação nesta etapa)
+#
+# REGRA: onde faltar informação real da loja, escreva [PREENCHER].
+# Um item com [PREENCHER] em qualquer campo é ignorado pela FAQ:
+# a pergunta vai para o Claude e o sistema grava um aviso no log ao iniciar.
+#
+# TODO: defina para a sua loja: quando só parte da informação é conhecida, o item é escrito sem essa parte
+# e o comentário acima do item registra o que falta.
+#
+# Loja Exemplo 3D vende produtos de impressão 3D em duas modalidades:
+#   - produtos prontos, para escolha (temas com sufixo _pronto ou gerais);
+#   - encomendas personalizadas (temas com sufixo _personalizado ou de encomenda).
+# O atendimento humano é feito pelo WhatsApp. Este agente não recebe arquivos, fotos nem vídeos.
+
+itens:
+
+  - id: saudacao
+    perguntas:
+      - oi
+      - oii
+      - oie
+      - ola
+      - oi tudo bem
+      - ola tudo bem
+      - oi bom dia
+      - ola bom dia
+      - oi boa tarde
+      - oi boa noite
+      - bom dia
+      - boa tarde
+      - boa noite
+      - eai
+      - e ai
+      - eae
+      - opa
+    respostas:
+      - "Olá! Sou o assistente de atendimento virtual. Como posso ajudar?"
+      - "Oi! Tudo bem? Em que posso ajudar você hoje?"
+      - "Olá, seja bem-vindo(a)! Me conte como posso ajudar."
+      - "Oi! Fico feliz em falar com você. Qual é a sua dúvida?"
+    palavras_chave: [oi, olá, bom dia, boa tarde, boa noite, eae]
+
+  - id: agradecimento
+    perguntas:
+      - obrigado
+      - obrigada
+      - muito obrigado
+      - muito obrigada
+      - brigado
+      - brigada
+      - brigadao
+      - brigadinho
+      - obg
+      - valeu
+      - valeu mesmo
+      - vlw
+      - agradeço
+      - agradeco
+      - grato
+      - grata
+      - thanks
+    respostas:
+      - "Por nada! Fico feliz em ajudar. Se precisar de mais alguma coisa, é só chamar."
+      - "De nada! Que bom que pude ajudar. Até a próxima!"
+      - "Imagina, foi um prazer ajudar! Se tiver outras dúvidas, é só me chamar."
+      - "Eu que agradeço! Qualquer dúvida, estou à disposição."
+    palavras_chave: [obrigado, obrigada, valeu, brigadão, agradeço]
+
+  - id: despedida
+    perguntas:
+      - tchau
+      - tchau tchau
+      - ate logo
+      - ate mais
+      - ate mais tarde
+      - ate amanha
+      - ate breve
+      - adeus
+      - falou
+      - flw
+      - fui
+      - xau
+      - bye
+    respostas:
+      - "Até logo! Tenha um ótimo dia."
+      - "Tchau! Foi um prazer ajudar. Até a próxima."
+      - "Até mais! Se precisar, é só voltar a chamar."
+      - "Até logo! Cuide-se e volte sempre que precisar."
+    palavras_chave: [tchau, até logo, adeus, flw]
+
+  # TODO: defina para a sua loja: prazo de postagem após a confirmação do pagamento
+  - id: prazo_envio_pronto
+    perguntas:
+      - qual o prazo de envio
+      - em quantos dias sai meu pedido
+      - quando o produto pronto e enviado
+      - quanto tempo demora para enviar
+    resposta: "O prazo de envio dos produtos prontos varia de acordo com a região de destino."
+    palavras_chave: [envio, prazo, produto pronto, região]
+
+  - id: prazo_producao
+    perguntas:
+      - quanto tempo leva para produzir a encomenda
+      - qual o prazo de producao
+      - em quantos dias fica pronta minha encomenda
+      - quanto demora a impressao da peca
+    resposta: "O prazo de produção das encomendas depende da peça. Para peças de produção rápida, a produção leva em torno de 7 dias."
+    palavras_chave: [produção, encomenda, impressão, 7 dias]
+
+  - id: prazo_entrega
+    perguntas:
+      - qual o prazo de entrega
+      - em quantos dias chega meu pedido
+      - quanto tempo demora a entrega
+      - quando meu pedido chega
+      - demora quanto tempo pra chegar
+    resposta: "O prazo de entrega varia de acordo com a região de destino."
+    palavras_chave: [prazo, entrega, chega, região]
+
+  - id: frete
+    perguntas:
+      - quanto custa o frete
+      - qual o valor do frete
+      - tem frete gratis
+      - frete gratis
+      - como calcular o frete
+      - cobram frete
+    resposta: "O frete é calculado pelos Correios, de acordo com o endereço de entrega, e a loja envia para todo o Brasil. Há entrega por motoboy somente para clientes da mesma cidade da loja. No momento, não há frete grátis nem desconto, e não há retirada no local."
+    palavras_chave: [frete, grátis, valor, cálculo]
+
+  - id: pagamento
+    perguntas:
+      - quais as formas de pagamento
+      - como posso pagar
+      - aceita pix
+      - aceita cartao de credito
+      - posso pagar com boleto
+    resposta: "Aceitamos Pix, boleto e cartão de crédito. Nas encomendas personalizadas, 50% do valor é pago antes da produção e 50% após a produção. O pedido é confirmado em até 24 horas, após a análise. Os produtos padrão são adquiridos diretamente pelo site."
+    palavras_chave: [pagamento, pix, boleto, cartão]
+
+  # TODO: defina para a sua loja: número de parcelas, juros e se o parcelamento se aplica às encomendas personalizadas
+  - id: parcelamento
+    perguntas:
+      - tem parcelamento
+      - posso parcelar
+      - em quantas vezes posso pagar
+      - aceita parcelado no cartao
+      - parcelas no cartao
+    resposta: "Aceitamos pagamento parcelado no cartão de crédito."
+    palavras_chave: [parcelamento, parcelas, cartão, juros]
+
+  # TODO: defina para a sua loja: prazo de reposição de produtos esgotados
+  - id: produtos_prontos
+    perguntas:
+      - quais produtos prontos vocês tem
+      - tem disponivel
+      - tem em estoque
+      - quais cores tem
+      - tem nessa cor
+      - quais modelos prontos
+    resposta: "A disponibilidade e as cores de cada produto pronto são exibidas no site da loja. Produtos esgotados são produzidos novamente, e a disponibilidade é atualizada no site."
+    palavras_chave: [estoque, cores, produtos prontos, disponível]
+
+  - id: materiais
+    perguntas:
+      - qual o material das pecas
+      - quais materiais vocês usam
+      - de que material e feita a peca
+      - vocês usam PLA
+    resposta: "A loja utiliza PLA."
+    palavras_chave: [material, PLA]
+
+  - id: como_fazer_encomenda
+    perguntas:
+      - como faco uma encomenda
+      - como funciona a encomenda
+      - quero encomendar uma peca
+      - como peço uma encomenda
+    resposta: "As encomendas personalizadas são feitas somente pelo atendimento humano, pelo WhatsApp, nos horários de atendimento. A análise do que pode ser feito sob medida varia conforme a peça. Se o cliente não possuir o arquivo do modelo, a loja auxilia na criação; para isso, o cliente deve enviar ao atendimento humano, pelo WhatsApp, uma imagem de referência e descrever em detalhes o que deseja."
+    palavras_chave: [encomenda, pedido, passo a passo]
+
+  - id: peca_personalizada
+    perguntas:
+      - voces fazem peca personalizada
+      - fazem pecas sob medida
+      - posso personalizar uma peca
+      - aceitam pecas personalizadas
+    resposta: "A loja produz encomendas personalizadas, e a análise do que pode ser feito sob medida varia conforme a peça. Essa análise é realizada pelo atendimento humano, pelo WhatsApp, nos horários de atendimento."
+    palavras_chave: [personalizada, sob medida, personalização]
+
+  - id: orcamento
+    perguntas:
+      - quero um orcamento
+      - me passa um orcamento
+      - quanto custa uma peca personalizada
+      - qual o preco da encomenda
+      - quanto cobram pela encomenda
+    resposta: "Para orçamento de peça personalizada, o cliente entra em contato pelo WhatsApp, e o orçamento é respondido em torno de 7 dias. O valor depende do tamanho da peça, do material, do tempo de impressão e da complexidade da peça. Para produtos padrão, o valor é exibido no site."
+    palavras_chave: [orçamento, preço, encomenda]
+
+  - id: arquivo_do_cliente
+    perguntas:
+      - como envio o modelo 3d
+      - posso mandar meu arquivo
+      - onde envio o arquivo stl
+      - como mando o modelo da peca
+    resposta: "Aceitamos arquivo no formato STL. Quem não possuir o arquivo pode enviar ao atendimento humano, pelo WhatsApp, uma imagem em JPG ou um arquivo PDF com a descrição. Esta conversa não recebe arquivos, fotos nem vídeos."
+    palavras_chave: [arquivo, modelo 3D, STL]
+
+  - id: alteracao_apos_producao
+    perguntas:
+      - posso alterar a encomenda
+      - posso mudar meu pedido depois de comecar a producao
+      - quero mudar a cor da peca encomendada
+      - mudei de ideia sobre a encomenda
+    resposta: "Alterações são permitidas em até 24 horas após a aprovação. A solicitação é tratada pelo atendimento humano, pelo WhatsApp, nos horários de atendimento."
+    palavras_chave: [alteração, produção, encomenda]
+
+  - id: cuidados_com_o_produto
+    perguntas:
+      - como cuido da peca
+      - posso lavar a peca
+      - pode molhar a peca
+      - como limpar a peca impressa
+    resposta: "Junto ao produto é enviado um descritivo com orientações para preservar a peça."
+    palavras_chave: [cuidados, limpeza, uso]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  # PRAZO DE 90 DIAS: revise com um advogado antes de usar em produção
+  - id: peca_danificada
+    perguntas:
+      - a peca chegou quebrada
+      - recebi a peca com defeito
+      - a peca veio danificada
+      - chegou trincada
+      - a peca personalizada chegou com defeito
+      - a encomenda chegou com defeito
+      - recebi a encomenda danificada
+    resposta: "Se a peça chegar com defeito ou danificada, o cliente deve avisar em até 90 dias após o recebimento. Foto e vídeo do produto devem ser enviados ao atendimento humano, pelo WhatsApp. O atendimento humano entra em contato e oferece duas opções: reenvio ou reembolso. O frete da devolução é pago pela loja."
+    palavras_chave: [danificada, quebrada, defeito]
+
+  # TODO: defina para a sua loja: por qual canal o código de rastreio é enviado ao cliente
+  - id: rastreamento
+    perguntas:
+      - como rastreio meu pedido
+      - onde esta meu pedido
+      - qual o codigo de rastreio
+      - como rastrear uma encomenda
+    resposta: "Os envios são realizados pelos Correios, e o rastreamento é feito por meio deles."
+    palavras_chave: [rastreio, rastreamento, Correios, código]
+
+  # TODO: defina para a sua loja: momento em que as 24 horas começam a contar
+  - id: cancelamento
+    perguntas:
+      - quero cancelar meu pedido
+      - como cancelo a compra
+      - cancelar pedido
+      - cancelamento de pedido
+    resposta: "Produtos prontos podem ser cancelados em até 24 horas, caso o cliente mude de ideia. Encomendas personalizadas não podem ser canceladas."
+    palavras_chave: [cancelar, cancelamento, pedido]
+
+  - id: contato_humano
+    perguntas:
+      - quero falar com um atendente
+      - falar com humano
+      - atendimento humano
+      - quero falar com alguem
+      - preciso de ajuda de uma pessoa
+    resposta: "O atendimento humano é feito pelo WhatsApp, nos horários de atendimento."
+    palavras_chave: [atendente, humano, contato, WhatsApp]
+
+  - id: horario_atendimento
+    perguntas:
+      - qual o horario de atendimento
+      - que horas abre o atendimento
+      - voces atendem no sabado
+      - horario de funcionamento
+    resposta: "O atendimento humano, pelo WhatsApp, funciona de segunda a sexta-feira, das 9h às 18h, e aos sábados, das 9h às 13h. Aos domingos não há atendimento."
+    palavras_chave: [horário, atendimento, funcionamento, sábado]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: troca_produto_pronto
+    perguntas:
+      - quero trocar um produto
+      - como faco uma troca
+      - posso trocar meu pedido
+      - quero trocar o tamanho
+      - troca
+    resposta: "A loja não realiza trocas de produtos prontos sem defeito. Produtos prontos com defeito ou danificados devem ter o aviso feito em até 90 dias após o recebimento, pelo WhatsApp, ao atendimento humano."
+    palavras_chave: [troca, trocar, tamanho, defeito]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: troca_personalizado
+    perguntas:
+      - quero trocar uma peca personalizada
+      - posso trocar a encomenda
+      - quero trocar minha encomenda
+      - troca de peca personalizada
+    resposta: "A loja não aceita troca de peça personalizada sem defeito. Peças personalizadas com defeito ou danificadas devem ter o aviso feito em até 90 dias após o recebimento, pelo WhatsApp, ao atendimento humano."
+    palavras_chave: [troca, encomenda, personalizada, defeito]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: devolucao_produto_pronto
+    perguntas:
+      - quero devolver um produto
+      - como faco para devolver
+      - quero o dinheiro de volta
+      - como funciona o reembolso
+      - devolucao do produto
+    resposta: "A devolução de produto pronto sem defeito pode ser solicitada em até 7 dias, contados da entrega ao cliente, desde que o produto esteja nas mesmas condições em que foi entregue. O frete da devolução é pago pela loja."
+    palavras_chave: [devolução, reembolso, dinheiro, devolver]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: devolucao_personalizado
+    perguntas:
+      - quero devolver a peca personalizada
+      - posso devolver a peca personalizada em perfeito estado
+      - devolucao de encomenda
+      - quero o dinheiro da encomenda de volta
+    resposta: "A loja não aceita devolução de produto personalizado sem defeito. Produtos personalizados com defeito ou danificados devem ter o aviso feito em até 90 dias após o recebimento, pelo WhatsApp, ao atendimento humano."
+    palavras_chave: [devolução, reembolso, encomenda, personalizada]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: arrependimento_produto_pronto
+    perguntas:
+      - desisti da compra
+      - me arrependi da compra
+      - posso desistir da compra
+      - direito de arrependimento
+      - quero desfazer a compra porque mudei de ideia
+    resposta: "O arrependimento de produto pronto pode ser solicitado em até 7 dias, contados da entrega ao cliente, desde que o produto esteja nas mesmas condições em que foi entregue. O frete da devolução é pago pela loja."
+    palavras_chave: [arrependimento, desistir, desfazer, prazo]
+
+  # TEXTO: revise com um advogado antes de usar em produção
+  - id: arrependimento_personalizado
+    perguntas:
+      - desisti da encomenda
+      - me arrependi da encomenda
+      - posso desistir da encomenda personalizada
+      - mudei de ideia e quero desistir da encomenda
+    resposta: "A loja não aceita arrependimento de produto personalizado sem defeito. Produtos personalizados com defeito ou danificados devem ter o aviso feito em até 90 dias após o recebimento, pelo WhatsApp, ao atendimento humano."
+    palavras_chave: [arrependimento, desistir, encomenda, personalizada]

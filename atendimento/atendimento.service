@@ -1,0 +1,23 @@
+[Unit]
+Description=Agente de atendimento (API HTTP local, 127.0.0.1:8000)
+After=network-online.target
+Wants=network-online.target
+# Se a configuração estiver quebrada, para de tentar após 5 falhas em 5 minutos.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=USUARIO
+Group=USUARIO
+WorkingDirectory=/home/USUARIO/atendimento
+# Segredos (ANTHROPIC_API_KEY, AGENTE_KEY) ficam só em /etc/agente-ia.env (permissão 600).
+EnvironmentFile=/etc/agente-ia.env
+ExecStart=/home/USUARIO/atendimento/venv/bin/uvicorn api:criar_app_padrao --factory --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

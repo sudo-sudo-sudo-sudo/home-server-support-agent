@@ -1,0 +1,13 @@
+# Segredos: nunca versionar
+.env
+
+# Ambiente virtual
+venv/
+
+# Dados e logs gerados em execução
+dados/
+*.db
+*.log
+*.jsonl
+__pycache__/
+.pytest_cache/

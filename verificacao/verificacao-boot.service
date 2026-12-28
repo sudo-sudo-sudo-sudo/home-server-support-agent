@@ -1,0 +1,13 @@
+[Unit]
+Description=Verificação automática pós-boot do atendimento
+After=network-online.target atendimento.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/verificar_boot.sh
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
