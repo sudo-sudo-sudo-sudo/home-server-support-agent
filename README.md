@@ -65,7 +65,7 @@ The customer-facing content (FAQ, system prompt, error messages) is in Brazilian
 |---|---|
 | Daily limit | 10 Claude calls per user per day (`LIMITE_DIARIO_CLAUDE`). Failed calls count too. FAQ answers do not. |
 | Monthly budget | US$ 5 (`ORCAMENTO_MENSAL_USD`), checked before each call against the recorded cost, so the last call can go slightly over. |
-| Cost accounting | Estimated from token usage with per-million-token prices set in `config.py`: US$ 0.10 (input) and US$ 0.50 (output) by default. These defaults are unverified; see [Known limitations](#known-limitations). |
+| Cost accounting | Estimated from token usage with per-million-token prices set in `config.py`: US$ 0.10 (input) and US$ 0.50 (output) by default. These are the official Claude Haiku 5.5 prices for prompts of up to 100,000 tokens, per [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing) (checked December 2026); see [Known limitations](#known-limitations). |
 | PII masking | E-mail addresses, CPF (Brazilian taxpayer ID) and phone numbers with area code are replaced with markers before anything is sent to Claude or written to logs. |
 | Stored text | Logs also mask runs of 8 or more digits. Questions are cut at 200 characters and answers at 2000. |
 | User identity | The user ID is stored hashed (unsalted): SHA-256 truncated to 16 hex characters. |
@@ -157,8 +157,8 @@ Without `ANTHROPIC_API_KEY`, FAQ answers still work and everything else gets the
 | `FAQ_MARGEM` | `3` | Minimum lead over the runner-up |
 | `LIMITE_DIARIO_CLAUDE` | `10` | Claude calls per user per day |
 | `ORCAMENTO_MENSAL_USD` | `5` | Monthly budget, US$ |
-| `PRECO_ENTRADA_USD_POR_MTOK` | `0.10` | Input price per million tokens (unverified default) |
-| `PRECO_SAIDA_USD_POR_MTOK` | `0.50` | Output price per million tokens (unverified default) |
+| `PRECO_ENTRADA_USD_POR_MTOK` | `0.10` | Input price per million tokens ([official price](https://platform.claude.com/docs/en/about-claude/pricing), checked December 2026) |
+| `PRECO_SAIDA_USD_POR_MTOK` | `0.50` | Output price per million tokens ([official price](https://platform.claude.com/docs/en/about-claude/pricing), checked December 2026) |
 | `FILA_MAXIMA` | `5` | Questions waiting in the queue |
 | `RESULTADO_EXPIRA_SEGUNDOS` | `1800` | How long a result can be retrieved |
 
@@ -277,16 +277,24 @@ pytest -m real         # 2 tests, calls the paid API
 
 The 2 `real` tests are excluded by default (see `pytest.ini`) because they call the Claude API and consume tokens. They check that the model does not make up an address detail it was not given, and does not reveal its instructions when asked to. They are skipped if `ANTHROPIC_API_KEY` is not set.
 
+## Design decisions
+
+- **FAQ before AI.** Common questions are answered from `faq.yaml` at no API cost, with predictable, pre-written answers.
+- **A capped AI layer.** Claude calls are limited per user per day and by a monthly budget, which keeps cost under control.
+- **A fixed message instead of a local-model fallback.** When Claude cannot answer, the agent does not improvise with another model; it points the customer to a human.
+- **Personal data is masked.** E-mail addresses, CPF and phone numbers matching known patterns are replaced before the question and history are sent to the model, and in the logs.
+- **A Console API key, not a subscription login.** This follows the terms of use.
+
 ## Known limitations
 
 - **User IDs are hashed (unsalted).** If `usuario_id` is a phone number, it can be recovered by brute force. Treat the logs as personal data.
 - **Phone masking only covers numbers with an area code.** Numbers without one are not masked before being sent to Claude, and a hyphenated 9-digit number can remain in the logs.
 - **The boot check is specific to the original machine.** `verificar_boot.sh` hardcodes a network interface and expects a battery and Ollama. Adapt it before use, and create `/home/USUARIO/verificacao/` first: the script does not create it.
 - **`.env.example` is not a shell script.** It follows the systemd `EnvironmentFile` format. For local testing, load it with the loop in [Quick start](#quick-start).
-- **Token prices are unverified.** The values in `config.py` are code defaults that have not been checked against Anthropic's current price list. Check it and update `PRECO_ENTRADA_USD_POR_MTOK` and `PRECO_SAIDA_USD_POR_MTOK`; the monthly budget depends on them.
+- **Token prices are fixed.** The defaults in `config.py` are the official Claude Haiku 5.5 prices, [checked in December 2026](https://platform.claude.com/docs/en/about-claude/pricing). They are a single rate (the higher tier above 100,000 tokens is not modeled, which is irrelevant for this agent) and they do **not** follow the model. If the price changes or you change `CLAUDE_MODEL`, update `PRECO_ENTRADA_USD_POR_MTOK` and `PRECO_SAIDA_USD_POR_MTOK`, or the monthly budget will be wrong.
 
 ## Notes
 
 - The sample texts are fictitious and are **not legal advice**. Replace them with your shop's actual rules, and have return, exchange and warranty wording reviewed.
-- The project uses an Anthropic API key (from the Console), not a subscription login, in line with the terms of use.
-- No license has been defined yet.
+- The project uses an Anthropic API key (from the Console), not a subscription login, in line with the terms of use. See [Anthropic's legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance).
+- Licensed under the MIT License (see LICENSE).
