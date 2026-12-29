@@ -2,6 +2,9 @@
 
 A customer support agent for a small 3D printing shop, served as a local HTTP API on a home Linux server.
 
+It is the backend for the customer chat of [Alma Forma](https://github.com/Branco-miranda/alma-forma-ecommerce),
+an online store for 3D-printed products built with Java and Spring Boot.
+
 <details>
 <summary>Resumo em português</summary>
 
